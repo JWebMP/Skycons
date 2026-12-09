@@ -156,7 +156,7 @@ opts.setResizeClear(true);      // Android resize hack
 
 ### Auto-Configuration via PageConfigurator
 
-The plugin is automatically configured when present on the classpath. It registers the skycons JavaScript library via npm.
+The plugin is automatically configured when present on the classpath. It registers the skycons JavaScript library via npm (`@foxythemes/skycons`, a global-script build; the canonical `skycons` npm package is a CommonJS module that cannot be loaded as a page script).
 
 ### Global Colour
 

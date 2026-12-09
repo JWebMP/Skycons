@@ -18,6 +18,12 @@ public enum SkyIcon {
     Partly_Cloudy_Night,
     ;
 
+    /**
+     * The icon name the Skycons library accepts as a string, for example {@code partly-cloudy-day}; the library maps it
+     * to the drawing function of the same name.
+     *
+     * @return the lower case, dash separated name
+     */
     @Override
     public String toString() {
         return name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);

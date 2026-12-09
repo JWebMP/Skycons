@@ -8,7 +8,8 @@ import com.jwebmp.core.services.IPage;
 import com.jwebmp.core.services.IPageConfigurator;
 
 /**
- * Page configurator for Skycons — animated weather icons using HTML5 Canvas.
+ * Page configurator for Skycons: registers the global-script build of the Skycons library from npm ({@code @foxythemes/skycons},
+ * the canonical {@code skycons} package is a CommonJS module that cannot be loaded as a page script).
  */
 @PluginInformation(
         pluginName = "Skycons",
@@ -30,8 +31,8 @@ import com.jwebmp.core.services.IPageConfigurator;
         pluginArtifactId = "skycons",
         pluginModuleName = "com.jwebmp.plugins.skycons",
         pluginStatus = PluginStatus.Released)
-@TsDependency(value = "skycons", version = "^1.0.0")
-@NgScript("node_modules/skycons/skycons.js")
+@TsDependency(value = "@foxythemes/skycons", version = "^1.0.0")
+@NgScript("node_modules/@foxythemes/skycons/skycons.js")
 @SuppressWarnings("unused")
 public class SkyconPageConfigurator implements IPageConfigurator<SkyconPageConfigurator> {
     /**
@@ -39,34 +40,48 @@ public class SkyconPageConfigurator implements IPageConfigurator<SkyconPageConfi
      */
     private static String colour = "black";
 
+    /**
+     * Creates the configurator; instantiated by the service loader.
+     */
     public SkyconPageConfigurator() {
         // No Config Required
     }
 
     /**
-     * Method getColour returns the colour of this SkyconPageConfigurator object.
+     * Returns the page-wide default colour of the skycons.
      *
-     * @return the colour (type String) of this SkyconPageConfigurator object.
+     * @return the CSS colour, black unless changed
      */
     public static String getColour() {
         return SkyconPageConfigurator.colour;
     }
 
     /**
-     * Method setColour sets the colour of this SkyconPageConfigurator object.
+     * Sets the page-wide default colour of the skycons, used when an icon's own options set none.
      *
      * @param colour
-     * 		the colour of this SkyconPageConfigurator object.
+     * 		a CSS colour
      */
     public static void setColour(String colour) {
         SkyconPageConfigurator.colour = colour;
     }
 
+    /**
+     * Leaves the page untouched; the dependency and script are contributed by the class annotations.
+     *
+     * @param page the page being configured
+     * @return the same page
+     */
     @Override
     public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
+    /**
+     * Always enabled.
+     *
+     * @return true
+     */
     @Override
     public boolean enabled() {
         return true;

@@ -18,7 +18,7 @@
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
     <name>Skycons</name>
-    <description>The JWebMP implementation for Skycons</description>
+    <description>JWebMP wrapper for the Skycons animated weather glyphs (npm @foxythemes/skycons 1.0.0, the global-script build of Skycons by Dark Sky): the Skycon canvas component, SkyIcon constants, options and the features that create the shared instance and start the animation</description>
     <issueManagement>
         <system>Github</system>
         <url>https://github.com/JWebMP/Skycons</url>

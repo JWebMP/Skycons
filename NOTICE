@@ -7,4 +7,5 @@ This plugin declares the following third-party libraries as npm dependencies. Th
 downloaded by the application build and are not redistributed in this artifact; each remains
 under its own licence.
 
-  skycons - MIT - https://github.com/Sofdesk/skycons
+  @foxythemes/skycons - MIT (npm metadata); a global-script fork of Skycons by Dark Sky, whose code was released into the
+  public domain (CC0) - https://github.com/foxythemes/skycons
